@@ -23,6 +23,7 @@ from fastapi import FastAPI
 
 from app.routes.health import router as health_router
 from app.routes.routing import router as routing_router
+from app.routes.twilio import router as twilio_router
 from config.settings import settings
 from middleware.auth import AuthMiddleware
 from middleware.logging_middleware import LoggingMiddleware
@@ -63,8 +64,18 @@ app.add_middleware(AuthMiddleware)
 app.add_middleware(LoggingMiddleware)
 app.add_middleware(RequestIDMiddleware)
 
+from fastapi.middleware.cors import CORSMiddleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 # ---------------------------------------------------------------------------
 # Routers
 # ---------------------------------------------------------------------------
 app.include_router(health_router)
 app.include_router(routing_router)
+app.include_router(twilio_router)

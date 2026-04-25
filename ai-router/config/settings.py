@@ -47,6 +47,15 @@ class Settings(BaseSettings):
     # Logging
     log_level: str = "INFO"
 
+    # Twilio
+    twilio_account_sid: str = ""
+    twilio_auth_token: str = ""
+    twilio_whatsapp_number: str = "whatsapp:+14155238886"
+
+    # Supabase
+    supabase_url: str = ""
+    supabase_key: str = ""
+
 
 # Singleton instance
 settings = Settings()
